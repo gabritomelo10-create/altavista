@@ -236,6 +236,23 @@ section { position: relative; }
 .facts b { display: block; font: 400 clamp(28px, 3vw, 44px)/1.1 var(--display); color: var(--creme); font-weight: 400; }
 .facts span { font-size: 14px; color: var(--suave); }
 
+/* ============ MOCKUPS 3D ============ */
+.mock { height: 100vh; height: 100svh; min-height: 680px; overflow: hidden; background: var(--noite); }
+.mock__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.mock__ui { position: absolute; inset: 0; pointer-events: none; padding: 100px max(var(--gutter), env(safe-area-inset-right, 0px)) 40px max(var(--gutter), env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; justify-content: space-between; }
+.mock__head { padding: 22px 26px; border-radius: 6px; align-self: flex-start; max-width: 520px; background: color-mix(in srgb, var(--noite) 72%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.mock__head .h2 { margin: 0; font-size: clamp(26px, 2.8vw, 40px); }
+.mock__bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.mock__tabs { pointer-events: auto; display: flex; gap: 6px; padding: 5px; border-radius: 99px; background: color-mix(in srgb, var(--noite) 80%, transparent); backdrop-filter: blur(10px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--champanhe) 30%, transparent) inset; }
+.mock__tabs button { padding: 10px 18px; border-radius: 99px; font-size: 15px; transition: background .3s, color .3s; }
+.mock__tabs button.is-active { background: var(--gold); color: var(--noite); }
+.mock__caption { max-width: 380px; padding: 16px 20px; border-radius: 6px; background: color-mix(in srgb, var(--noite) 78%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.mock__caption b { display: block; font: 400 22px/1.2 var(--display); color: var(--creme); font-weight: 400; margin-bottom: 6px; }
+.mock__caption span { font: 400 17px/1.45 var(--serif); }
+.mock__fallback { display: none; position: absolute; inset: 0; place-items: center; color: var(--suave); }
+.mock--nogl .mock__fallback { display: grid; }
+@media (max-width: 760px) { .mock__head { max-width: none; } .mock__caption span { display: none; } .mock__tabs button { padding: 8px 12px; font-size: 14px; } }
+
 /* ============ PRATELEIRA ============ */
 .shelf { height: 100vh; height: 100svh; min-height: 680px; overflow: hidden; background: radial-gradient(80% 80% at 50% 60%, var(--musgo), var(--noite) 70%); }
 .shelf__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }

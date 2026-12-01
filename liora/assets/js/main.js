@@ -52,7 +52,7 @@ addEventListener('scroll', () => {
   if (!nav.classList.contains('is-open')) nav.classList.toggle('is-hidden', y > lastY && y > 400);
   lastY = y;
 }, { passive: true });
-['conceito', 'marca', 'sabores', 'rotulo', 'prateleira'].forEach((id, i, arr) => {
+['conceito', 'marca', 'sabores', 'rotulo', 'mockups', 'prateleira'].forEach((id, i, arr) => {
   const link = $(`.nav__links a[href="#${id}"]`);
   ScrollTrigger.create({ trigger: `#${id}`, endTrigger: arr[i + 1] ? `#${arr[i + 1]}` : '#creditos', start: 'top 50%', end: 'top 50%', onToggle: (s) => link.classList.toggle('is-active', s.isActive) });
 });
@@ -260,6 +260,25 @@ gsap.from('.flavor-colors .chip', { y: 60, opacity: 0, duration: 1, ease: 'expo.
 
 /* ---------- tipografia ---------- */
 $('#typeTester').addEventListener('input', (e) => { if (e.target.textContent.length > 24) e.target.textContent = e.target.textContent.slice(0, 24); });
+
+/* ---------- mockups 3D (sob demanda) ---------- */
+const mockSec = $('#mockups'); let mockApi = null; let mockLoading = false;
+new IntersectionObserver(async ([en]) => {
+  if (en.isIntersecting && !mockApi && !mockLoading) {
+    mockLoading = true;
+    try {
+      mockApi = await import('./mockups3d.js').then((m) => m.initMockups($('#mockCanvas'), FLAVORS, {
+        onSelect: (i, sc) => {
+          $$('#mockTabs button').forEach((b, k) => b.classList.toggle('is-active', k === i));
+          $('#mockCaption').innerHTML = `<b>${sc.title}</b><span>${sc.text}</span>`;
+          gsap.fromTo('#mockCaption', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7, ease: 'expo.out' });
+        },
+      }));
+    } catch (err) { console.warn(err); mockSec.classList.add('mock--nogl'); }
+  }
+  mockApi?.setActive(en.isIntersecting);
+}, { rootMargin: '300px 0px' }).observe(mockSec);
+$$('#mockTabs button').forEach((b) => b.addEventListener('click', () => mockApi?.select(+b.dataset.i)));
 
 /* ---------- prateleira 3D (sob demanda) ---------- */
 const shelfIdle = fine ? '<b>Passe o mouse num pote</b><span>Clique para abrir a tampa. Arraste para girar a prateleira.</span>' : '<b>Toque num pote</b><span>A tampa abre. Arraste para ver os outros sabores.</span>';

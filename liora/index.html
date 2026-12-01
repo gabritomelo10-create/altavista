@@ -34,7 +34,8 @@
       <a href="#marca"><i>02</i> Marca</a>
       <a href="#sabores"><i>03</i> Sabores</a>
       <a href="#rotulo"><i>04</i> Rótulo</a>
-      <a href="#prateleira"><i>05</i> Prateleira 3D</a>
+      <a href="#mockups"><i>05</i> Mockups 3D</a>
+      <a href="#prateleira"><i>06</i> Prateleira</a>
     </nav>
     <button class="nav__menu" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
   </header>
@@ -202,12 +203,32 @@
       </div>
     </section>
 
-    <!-- ============ 05 PRATELEIRA 3D ============ -->
+    <!-- ============ 05 MOCKUPS 3D ============ -->
+    <section class="mock" id="mockups">
+      <canvas class="mock__canvas" id="mockCanvas" aria-label="Mockups 3D dos potes LIORA"></canvas>
+      <div class="mock__ui">
+        <div class="mock__head">
+          <p class="eyebrow">05 · Mockups 3D</p>
+          <h2 class="h2">Como a marca aparece no Instagram.</h2>
+        </div>
+        <div class="mock__bottom">
+          <div class="mock__tabs" role="tablist" aria-label="Escolha o mockup" id="mockTabs">
+            <button class="is-active" data-i="0" role="tab">Torre</button>
+            <button data-i="1" role="tab">Pilha 2×2</button>
+            <button data-i="2" role="tab">Pote aberto</button>
+          </div>
+          <div class="mock__caption" id="mockCaption"><b>Torre de sabores</b><span>Potes empilhados em equilíbrio, com as frutas de cada sabor no ar.</span></div>
+        </div>
+      </div>
+      <div class="mock__fallback">Ative o WebGL para ver os mockups 3D.</div>
+    </section>
+
+    <!-- ============ 06 PRATELEIRA 3D ============ -->
     <section class="shelf" id="prateleira">
       <canvas class="shelf__canvas" id="shelfCanvas" aria-label="Prateleira 3D com os sete potes LIORA"></canvas>
       <div class="shelf__ui">
         <div class="shelf__head">
-          <p class="eyebrow">05 · Prateleira 3D</p>
+          <p class="eyebrow">06 · Prateleira 3D</p>
           <h2 class="h2">A coleção completa.</h2>
         </div>
         <div class="shelf__info" id="shelfInfo">

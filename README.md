@@ -52,7 +52,8 @@ Página da marca LIORA, linha de geleias artesanais desenvolvida pela BRITTO* GR
 
 - **Fonte visual:** os 7 rótulos em PDF. O logo (monograma e assinatura) foi extraído em vetor; frutas, damasco e rótulos foram exportados dos PDFs.
 - **Conceito:** texto proposto (não havia guia de marca), a partir do nome (“minha luz”, de origem hebraica), dos rótulos e de informações públicas sobre o chef.
-- **Interação:** pote 3D no hero (troca de sabor, arrastar, abrir a tampa), construção do monograma na rolagem, paleta com cor por sabor, sabores em rolagem horizontal, rótulo com pontos explicativos e prateleira 3D com os 7 potes.
+- **Interação:** pote 3D no hero (troca de sabor, arrastar, abrir a tampa), construção do monograma na rolagem, paleta com cor por sabor, sabores em rolagem horizontal, rótulo com pontos explicativos, mockups 3D baseados nos posts do @liora.artesanal (torre de sabores com frutas no ar, pilha 2×2 sobre tecido oliva e pote aberto com colher no mármore) e prateleira 3D com os 7 potes.
+- **Pote 3D:** proporções do pote real das fotos (baixo e largo, rótulo em faixa no meio, tampa dourada frisada).
 - Reaproveita as bibliotecas de `assets/vendor/` do site principal.
 
 ## Estrutura
