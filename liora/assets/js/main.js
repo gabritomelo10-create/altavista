@@ -7,7 +7,7 @@ ScrollTrigger.config({ ignoreMobileResize: true });
 document.documentElement.classList.add('js');
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(pointer: coarse)').matches;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const NS = 'http://www.w3.org/2000/svg';

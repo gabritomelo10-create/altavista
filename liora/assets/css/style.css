@@ -251,7 +251,24 @@ section { position: relative; }
 .mock__caption span { font: 400 17px/1.45 var(--serif); }
 .mock__fallback { display: none; position: absolute; inset: 0; place-items: center; color: var(--suave); }
 .mock--nogl .mock__fallback { display: grid; }
-@media (max-width: 760px) { .mock__head { max-width: none; } .mock__caption span { display: none; } .mock__tabs button { padding: 8px 12px; font-size: 14px; } }
+@media (max-width: 760px) {
+  .mock__ui { padding-top: calc(76px + env(safe-area-inset-top, 0px)); padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  .mock__head { max-width: none; padding: 14px 16px; }
+  .mock__head .eyebrow { margin-bottom: 8px; }
+  .mock__head .h2 { font-size: 22px; }
+  .mock__bottom { flex-direction: column-reverse; align-items: stretch; gap: 10px; }
+  .mock__caption { max-width: none; padding: 12px 16px; }
+  .mock__caption b { font-size: 18px; margin: 0; }
+  .mock__caption span { display: none; }
+  .mock__tabs { justify-content: center; }
+  .mock__tabs button { padding: 8px 14px; font-size: 14px; }
+  .label-img { min-width: 640px; }
+  .hot { width: 34px; height: 34px; }
+  .shelf__info b { font-size: 22px; }
+  .shelf__info span { font-size: 16px; }
+  .fcard__band b { font-size: 24px; }
+  .quote { margin-top: 80px; }
+}
 
 /* ============ PRATELEIRA ============ */
 .shelf { height: 100vh; height: 100svh; min-height: 680px; overflow: hidden; background: radial-gradient(80% 80% at 50% 60%, var(--musgo), var(--noite) 70%); }

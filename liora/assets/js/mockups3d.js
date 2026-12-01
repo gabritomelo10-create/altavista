@@ -75,7 +75,7 @@ export function initMockups(canvas, flavors, { onSelect }) {
       window.gsap.to(j.rotation, { z: p.rz, y: j.userData.rest.ry + (burst ? 0.6 : 0), duration: dur, ease: 'power3.inOut' });
     });
     return {
-      root, spin, freeSpin: true, cam: { pos: [0, 5.6, 25], target: [0, 5.0, 0] },
+      root, spin, freeSpin: true, narrow: 0.95, cam: { pos: [0, 5.6, 25], target: [0, 5.0, 0] },
       reset() { burst = false; jars.forEach((j) => { const p = j.userData.rest; j.position.set(p.x, p.y, 0); j.rotation.set(0, p.ry, p.rz); }); },
       click() { burst = !burst; apply(1.2); },
       update(t) { fruits.forEach((f) => { f.position.y = f.userData.y + Math.sin(t * 0.8 + f.userData.p) * 0.15; f.material.rotation = Math.sin(t * 0.5 + f.userData.p) * 0.08; }); if (burst) jars.forEach((j, i) => { j.position.y = j.userData.burst.y + Math.sin(t + i) * 0.08; }); },
@@ -89,7 +89,7 @@ export function initMockups(canvas, flavors, { onSelect }) {
     cloth.position.set(0, 2, -4); root.add(cloth);
     const base = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.4, 0.3, 64), new THREE.MeshStandardMaterial({ color: '#3c3a28', roughness: 0.9 }));
     base.position.y = -0.15; spin.add(base);
-    spin.position.x = innerWidth > 900 ? 1.6 : 0;
+    spin.position.x = innerWidth > 900 ? 1.6 : 0; spin.position.y = innerWidth < 760 ? -0.6 : 0;
     const layout = [['cupuacu', -1.04, 0], ['araca', 1.04, 0], ['uva', -1.04, 1], ['pitaya', 1.04, 1]];
     const top = [];
     layout.forEach(([id, x, row]) => {
@@ -98,7 +98,7 @@ export function initMockups(canvas, flavors, { onSelect }) {
     });
     let up = false;
     return {
-      root, spin, freeSpin: false, limit: 0.7, cam: [0, 2.6, 15.5], camT: [0, 1.6, 0],
+      root, spin, freeSpin: false, limit: 0.7, narrow: 1.45, cam: [0, 2.6, 15.5], camT: [0, 1.6, 0],
       reset() { up = false; top.forEach((j) => { j.position.y = JAR.H + 0.36; }); },
       click() { up = !up; top.forEach((j, i) => window.gsap.to(j.position, { y: JAR.H + 0.36 + (up ? 1.2 : 0), duration: 0.9, delay: i * 0.08, ease: up ? 'back.out(1.6)' : 'power3.inOut' })); },
     };
@@ -109,8 +109,8 @@ export function initMockups(canvas, flavors, { onSelect }) {
     const root = new THREE.Group(); const spin = new THREE.Group(); root.add(spin);
     const wall = new THREE.Mesh(new THREE.PlaneGeometry(40, 24), new THREE.MeshBasicMaterial({ map: wallGrad('#2a3328', '#17201e') }));
     wall.position.set(0, 4, -7); root.add(wall);
-    const top = new THREE.Mesh(new THREE.BoxGeometry(14, 0.3, 8), new THREE.MeshStandardMaterial({ map: marble(), roughness: 0.2 }));
-    top.position.y = -0.15; spin.add(top);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(30, 0.3, 44), new THREE.MeshStandardMaterial({ map: marble(), roughness: 0.2 }));
+    top.position.set(0, -0.15, 12); root.add(top);
     const jar = createJar(F.morango); spin.add(jar);
     const lid = jar.userData.lid; jar.remove(lid); spin.add(lid);
     lid.position.set(1.9, 0.98, -0.3); lid.rotation.set(-0.15, 0, Math.PI / 2 - 0.25);
@@ -129,7 +129,7 @@ export function initMockups(canvas, flavors, { onSelect }) {
     [['morango', -1.1, 0.42, 1.7, 1.3], ['morango', 2.9, 0.42, 1.0, 1.1], ['cupuacu', -3.6, 0.45, 0.4, 1.4]].forEach(([id, x, y, z, s]) => { const sp = sprite(id, s * 1.5); sp.position.set(x, y, z); spin.add(sp); });
     let dip = false;
     return {
-      root, spin, freeSpin: false, limit: 0.9, cam: [0, 4.6, 13], camT: [0, 0.5, 0],
+      root, spin, freeSpin: false, limit: 0.9, narrow: 1.7, cam: [0, 4.6, 13], camT: [0, 0.5, 0],
       reset() { dip = false; spoon.position.set(rest.x, rest.y, rest.z); spoon.rotation.set(0, rest.ry, 0); },
       click() {
         dip = !dip;
@@ -148,7 +148,7 @@ export function initMockups(canvas, flavors, { onSelect }) {
     g.reset(); g.root.visible = true; g.spin.rotation.set(0, 0, 0);
     const pos = g.cam.pos || g.cam; const tgt = g.cam.target || g.camT;
     const narrow = camera.aspect < 1;
-    camera.position.set(pos[0], pos[1], pos[2] * (narrow ? 1.55 : 1)); target.set(...tgt);
+    camera.position.set(pos[0], pos[1] * (narrow ? 1.25 : 1), pos[2] * (narrow ? g.narrow : 1)); target.set(...tgt);
     window.gsap.from(g.spin.rotation, { y: -0.9, duration: 1.4, ease: 'expo.out' });
     window.gsap.from(g.spin.scale, { x: 0.85, y: 0.85, z: 0.85, duration: 1.2, ease: 'expo.out' });
     onSelect?.(i, SCENES[i]);
