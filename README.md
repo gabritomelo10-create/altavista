@@ -46,6 +46,15 @@ Página separada em `ar/index.html`: uma dentadura 3D aparece em cima de um marc
 - **Trocar o marcador:** gere um novo `.mind` com a sua imagem no compilador do MindAR (https://hiukim.github.io/mind-ar-js-doc/tools/compile) e substitua `ar/assets/marcador.mind` e `marcador.png`. Imagens com muitos detalhes e contraste rastreiam melhor.
 - **Bibliotecas:** MindAR 1.2.5 em `ar/vendor/mindar/`, com um ajuste de uma linha para funcionar com o Three.js r170 (`outputEncoding` virou `outputColorSpace`).
 
+## LIORA (`liora/`)
+
+Página da marca LIORA, linha de geleias artesanais desenvolvida pela BRITTO* GROUP para o Chef João Batista (Manaus, AM). Publicada em `/altavista/liora/`.
+
+- **Fonte visual:** os 7 rótulos em PDF. O logo (monograma e assinatura) foi extraído em vetor; frutas, damasco e rótulos foram exportados dos PDFs.
+- **Conceito:** texto proposto (não havia guia de marca), a partir do nome (“minha luz”, de origem hebraica), dos rótulos e de informações públicas sobre o chef.
+- **Interação:** pote 3D no hero (troca de sabor, arrastar, abrir a tampa), construção do monograma na rolagem, paleta com cor por sabor, sabores em rolagem horizontal, rótulo com pontos explicativos e prateleira 3D com os 7 potes.
+- Reaproveita as bibliotecas de `assets/vendor/` do site principal.
+
 ## Estrutura
 
 ```

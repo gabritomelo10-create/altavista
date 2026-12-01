@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LIORA Geleias Artesanais</title>
+  <meta name="description" content="Apresentação interativa da marca LIORA, linha de geleias artesanais desenvolvida para o Chef João Batista, em Manaus.">
+  <meta name="theme-color" content="#17201e">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="importmap">
+    { "imports": { "three": "../assets/vendor/three/three.module.min.js", "three/addons/": "../assets/vendor/three/addons/" } }
+  </script>
+</head>
+<body class="is-loading">
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__mark" id="loaderMark"></div>
+    <p class="loader__word">LIORA</p>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em class="cursor__label"></em></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav">
+    <a href="#inicio" class="nav__brand" aria-label="LIORA, início"><span data-logo="mono"></span><b>LIORA</b></a>
+    <nav class="nav__links" aria-label="Capítulos">
+      <a href="#conceito"><i>01</i> Conceito</a>
+      <a href="#marca"><i>02</i> Marca</a>
+      <a href="#sabores"><i>03</i> Sabores</a>
+      <a href="#rotulo"><i>04</i> Rótulo</a>
+      <a href="#prateleira"><i>05</i> Prateleira 3D</a>
+    </nav>
+    <button class="nav__menu" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" style="--flavor:#c41e24">
+      <div class="hero__damask" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__fruits" aria-hidden="true">
+        <div class="hf hf--back" id="hfBack"><img id="heroFruitBack" src="assets/img/fruta-morango.webp" alt=""></div>
+        <div class="hf hf--front" id="hfFront"><img id="heroFruit" src="assets/img/fruta-morango.webp" alt=""></div>
+      </div>
+      <canvas class="hero__canvas" id="heroCanvas" aria-label="Pote de geleia LIORA em 3D"></canvas>
+      <div class="hero__content">
+        <p class="eyebrow reveal">Geleia artesanal · Chef João Batista</p>
+        <h1 class="hero__title" data-split>A fruta em sua forma mais luminosa.</h1>
+        <p class="hero__sub reveal">100% natural, feita com frutas selecionadas. Uma linha de geleias de chef, nascida em Manaus, entre a floresta e a mesa de casa.</p>
+        <div class="hero__picker reveal" role="radiogroup" aria-label="Escolha o sabor" id="heroPicker"></div>
+      </div>
+      <div class="hero__flavor" aria-live="polite"><span id="heroFlavorIdx">04</span><b id="heroFlavorName">Morango</b></div>
+      <p class="hero__hint">Arraste o pote · clique para abrir a tampa</p>
+    </section>
+
+    <!-- ============ 01 CONCEITO ============ -->
+    <section class="concept" id="conceito">
+      <div class="wrap">
+        <p class="eyebrow">01 · Conceito</p>
+        <h2 class="h2" data-split>LIORA quer dizer “minha luz”.</h2>
+        <div class="concept__grid">
+          <p class="lead reveal">O nome tem origem hebraica e carrega uma ideia simples: luz. É o que a marca procura em cada pote. A fruta aparece inteira, com cor, perfume e acidez no lugar certo, sem nada que apague o seu brilho.</p>
+          <p class="concept__text" data-words>LIORA nasce na cozinha do Chef João Batista, especialista em culinária amazônica em Manaus. A linha une técnica de chef e frutas de dois mundos: o cupuaçu, o araçá-boi e a pimenta de cheiro da floresta ao lado do morango, da uva e da tangerina de sempre. Cada geleia é cozida em pequenos lotes, com polpa de fruta, açúcar e pectina natural. Uma geleia de chef para a mesa de casa.</p>
+        </div>
+        <ol class="pillars">
+          <li class="pillar" data-tilt><span>I</span><h3>Fruta em primeiro lugar</h3><p>Polpa selecionada e receita curta. O sabor vem da fruta, não do excesso.</p><i class="glare"></i></li>
+          <li class="pillar" data-tilt><span>II</span><h3>Técnica de chef</h3><p>Ponto, acidez e textura pensados como num prato, pote a pote.</p><i class="glare"></i></li>
+          <li class="pillar" data-tilt><span>III</span><h3>Origem amazônica</h3><p>Frutas da região tratadas com o mesmo cuidado das clássicas.</p><i class="glare"></i></li>
+          <li class="pillar" data-tilt><span>IV</span><h3>Elegância sem pressa</h3><p>Uma marca escura e dourada, como uma despensa antiga iluminada por uma vela.</p><i class="glare"></i></li>
+        </ol>
+        <blockquote class="quote reveal">
+          <p>“Uma geleia de chef para a mesa de casa.”</p>
+          <cite>Promessa da marca</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============ 02 MARCA ============ -->
+    <section class="build" id="marca">
+      <div class="build__pin">
+        <div class="build__stage">
+          <div class="build__halo" aria-hidden="true"></div>
+          <div class="build__logo" id="buildLogo" role="img" aria-label="Construção do logo LIORA"></div>
+        </div>
+        <div class="build__copy">
+          <p class="eyebrow">02 · Construção da marca</p>
+          <div class="tale">
+            <article class="tale__step is-active"><i>01 · A letra</i><h3>Tudo começa no L.</h3><p>Uma capitular de inscrição romana, com serifas afiladas, ocupa o centro. É a inicial de LIORA e de luz.</p></article>
+            <article class="tale__step"><i>02 · O ornamento</i><h3>Folhas que se abrem.</h3><p>Volutas de folhagem crescem ao redor da letra como um damasco antigo: a lembrança das frutas, dos galhos e da cozinha de família.</p></article>
+            <article class="tale__step"><i>03 · O selo</i><h3>Um círculo que guarda.</h3><p>Dois aros fecham o desenho e transformam o monograma num selo, como o lacre de um pote feito à mão.</p></article>
+            <article class="tale__step"><i>04 · A assinatura</i><h3>LIORA, em letras de pedra.</h3><p>O nome em capitulares clássicas e o descritivo “Produtos Artesanais” completam a assinatura, sempre em champanhe sobre o verde-noite.</p></article>
+          </div>
+          <div class="build__bar"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="system">
+      <div class="wrap">
+        <div class="system__grid">
+          <figure class="sig" data-tilt>
+            <div class="sig__stage sig__stage--dark"><span data-logo="full"></span></div>
+            <figcaption><b>Assinatura principal</b>Champanhe sobre verde-noite, com o damasco ao fundo.</figcaption>
+            <i class="glare"></i>
+          </figure>
+          <figure class="sig" data-tilt>
+            <div class="sig__stage sig__stage--light"><span data-logo="full"></span></div>
+            <figcaption><b>Versão clara</b>Verde-noite sobre champanhe, para papelaria e etiquetas.</figcaption>
+            <i class="glare"></i>
+          </figure>
+          <figure class="sig" data-tilt>
+            <div class="sig__stage sig__stage--seal"><span data-logo="mono"></span></div>
+            <figcaption><b>Monograma</b>Para tampas, lacres, carimbos e avatar.</figcaption>
+            <i class="glare"></i>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paleta -->
+    <section class="palette">
+      <div class="wrap">
+        <p class="eyebrow">Paleta</p>
+        <h2 class="h2" data-split>Noite, champanhe e a cor de cada fruta.</h2>
+        <p class="hint">Clique numa cor para copiar o HEX</p>
+        <div class="base-colors">
+          <button class="chip chip--big" style="--c:#17201e;--t:#f0e4d6" data-hex="#17201E"><b>Verde-noite</b><span>#17201E · fundo principal</span></button>
+          <button class="chip chip--big" style="--c:#203123;--t:#f0e4d6" data-hex="#203123"><b>Musgo</b><span>#203123 · damasco e profundidade</span></button>
+          <button class="chip chip--big chip--metal" style="--c:#d8c79a;--t:#17201e" data-hex="#D8C79A"><b>Champanhe</b><span>#D8C79A · assinatura e títulos</span></button>
+          <button class="chip chip--big" style="--c:#f0e4d6;--t:#17201e" data-hex="#F0E4D6"><b>Creme</b><span>#F0E4D6 · brilho do dourado e leitura</span></button>
+        </div>
+        <h3 class="h3">Uma faixa de cor por sabor</h3>
+        <div class="flavor-colors" id="flavorColors"></div>
+      </div>
+    </section>
+
+    <!-- Tipografia -->
+    <section class="type">
+      <div class="wrap type__grid">
+        <div>
+          <p class="eyebrow">Tipografia</p>
+          <h2 class="h2" data-split>Capitulares de pedra, texto limpo.</h2>
+          <p class="lead reveal">Os rótulos usam a Trajan Pro, inspirada nas inscrições da Coluna de Trajano, em Roma. Na web, a Cinzel faz o mesmo papel. As informações ficam numa sem serifa simples, para a leitura de tabela e ingredientes.</p>
+          <ul class="type__list">
+            <li><b class="t-display">Trajan Pro · Cinzel</b><span>Nome, sabores e “Geleia Artesanal”</span></li>
+            <li><b class="t-body">Helvetica · Figtree</b><span>Tabela nutricional, ingredientes e contato</span></li>
+          </ul>
+        </div>
+        <div class="tester">
+          <p class="tester__label">Escreva um sabor</p>
+          <p class="tester__text" id="typeTester" contenteditable="true" spellcheck="false" data-cursor="digite">Cupuaçu</p>
+          <p class="tester__sub">Geleia artesanal · 150 g</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 SABORES ============ -->
+    <section class="flavors" id="sabores">
+      <div class="flavors__pin">
+        <div class="flavors__bg" aria-hidden="true"></div>
+        <div class="wrap flavors__head">
+          <p class="eyebrow">03 · Os sabores</p>
+          <h2 class="h2">Sete frutas, sete faixas.</h2>
+        </div>
+        <div class="flavors__track" id="flavorTrack"></div>
+      </div>
+    </section>
+
+    <!-- ============ 04 RÓTULO ============ -->
+    <section class="label-sec" id="rotulo">
+      <div class="wrap">
+        <p class="eyebrow">04 · O rótulo</p>
+        <h2 class="h2" data-split>Tudo cabe numa faixa de 18 cm.</h2>
+        <p class="lead reveal">O rótulo envolve o pote de 150 g. Passe o mouse ou toque nos pontos para ver cada parte.</p>
+        <div class="label-tabs" role="tablist" id="labelTabs"></div>
+        <div class="label-view">
+          <div class="label-img" id="labelImg">
+            <img src="assets/img/rotulo-morango.webp" alt="Rótulo LIORA de geleia de morango" id="labelPic">
+            <button class="hot" style="--x:9.5%;--y:48%" data-tip="Assinatura LIORA: monograma e nome em champanhe.">1</button>
+            <button class="hot" style="--x:28%;--y:16%" data-tip="Selo frontal obrigatório: alto em açúcar adicionado.">2</button>
+            <button class="hot" style="--x:28%;--y:66%" data-tip="Ilustração da fruta, sem fundo, sobre o damasco.">3</button>
+            <button class="hot" style="--x:66%;--y:11%" data-tip="“Geleia Artesanal” e a promessa: 100% natural, feita com frutas selecionadas.">4</button>
+            <button class="hot" style="--x:68%;--y:62%" data-tip="Faixa do sabor: a única área que muda de cor entre as geleias.">5</button>
+            <button class="hot" style="--x:76%;--y:50%" data-tip="Tabela nutricional por porção de 20 g.">6</button>
+            <button class="hot" style="--x:92%;--y:50%" data-tip="Ingredientes, conservação (até 30 dias resfriada após aberta) e dados do fabricante.">7</button>
+          </div>
+          <p class="label-tip" id="labelTip" aria-live="polite">Escolha um ponto do rótulo.</p>
+        </div>
+        <div class="facts">
+          <div class="reveal"><b>150 g</b><span>por pote</span></div>
+          <div class="reveal"><b>20 g</b><span>por porção · cerca de 7 por pote</span></div>
+          <div class="reveal"><b>30 dias</b><span>resfriada, depois de aberta</span></div>
+          <div class="reveal"><b>100%</b><span>natural, com pectina natural</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 PRATELEIRA 3D ============ -->
+    <section class="shelf" id="prateleira">
+      <canvas class="shelf__canvas" id="shelfCanvas" aria-label="Prateleira 3D com os sete potes LIORA"></canvas>
+      <div class="shelf__ui">
+        <div class="shelf__head">
+          <p class="eyebrow">05 · Prateleira 3D</p>
+          <h2 class="h2">A coleção completa.</h2>
+        </div>
+        <div class="shelf__info" id="shelfInfo">
+          <b>Passe o mouse num pote</b>
+          <span>Clique para abrir a tampa. Arraste para girar a prateleira.</span>
+        </div>
+      </div>
+      <div class="shelf__fallback">Ative o WebGL para ver os potes em 3D.</div>
+    </section>
+
+    <!-- ============ CRÉDITOS ============ -->
+    <section class="credit" id="creditos">
+      <div class="credit__light" aria-hidden="true"></div>
+      <div class="wrap credit__inner">
+        <span class="credit__mono" data-logo="mono"></span>
+        <h2 class="credit__title" data-split>Feita para o Chef João Batista.</h2>
+        <p class="credit__text reveal">Conceito, sistema visual, rótulos e esta experiência digital da LIORA foram desenvolvidos pela <strong>BRITTO* GROUP</strong> para o Chef João Batista.</p>
+        <img src="../assets/img/britto-group.png" alt="BRITTO* GROUP" class="credit__logo reveal" width="852" height="339" loading="lazy">
+        <ul class="credit__list">
+          <li><span>Marca</span>LIORA Produtos Artesanais</li>
+          <li><span>Cliente</span>Chef João Batista · Manaus, AM</li>
+          <li><span>Criação e desenvolvimento</span>BRITTO* GROUP</li>
+        </ul>
+      </div>
+      <footer class="footer wrap">
+        <span>LIORA Produtos Artesanais · Manaus, AM</span>
+        <span>Desenvolvido por BRITTO* GROUP</span>
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../assets/vendor/gsap.min.js"></script>
+  <script src="../assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="../assets/vendor/lenis.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
